@@ -480,7 +480,8 @@ it. Runtime specifics are in `detail`.
 - When the validator ran, `errors` lists every problem (`component`, `path`,
   `reason`): a malformed tree (no `pages` array or an empty one; a page, frame,
   or component that is not an object; `components` that is neither an array of
-  components nor a string), an unknown component type, a `var(--x)` without
+  components nor a string; a string entry in a `components` array that holds
+  anything but HTML comments and whitespace), an unknown component type, a `var(--x)` without
   a fallback that the style guide does not set, and script the caller added:
   an `on*` or `srcdoc` attribute, a `javascript:` URL, a `data:` document, or a
   component `script` property. A style property (in a `styles` rule or a style
