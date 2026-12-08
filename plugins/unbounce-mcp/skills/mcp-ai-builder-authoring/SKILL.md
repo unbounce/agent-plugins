@@ -292,6 +292,13 @@ One rule, in this skill and in [rules/craft.md](rules/craft.md) alike:
   `attributes`) on a created or inserted component is moved there, values
   unchanged; a component without an `attributes.id` is given one, reported in
   `generated_ids`.
+- Never write a `styles` rule on a selector exactly as a catalog component's
+  CSS has it (`.ub-image__img`, `.ub-text a`, with the same state and media
+  query). It replaces that component's CSS for the selector instead of adding
+  to it, so an image loses its aspect ratio, and the write tools refuse it.
+  Scope the selector (`#section-id .ub-image__img`), put the declarations on
+  the component's `#id` rule, or set a page-wide value through a style-guide
+  variable.
 
 ## Rendered text follows its `data-*` source
 
