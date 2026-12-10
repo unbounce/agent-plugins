@@ -15,9 +15,13 @@ Unbounce validates it, stores it, and renders it.
 
 ## Which route
 
-Each account in `list_accounts_and_clients` carries `builders`: whether its
-plan includes AI Builder (`ai_builder`) and the Classic Builder (`classic`),
-each true, false, or null when it could not be read. Read it before choosing.
+Each client in `list_accounts_and_clients` carries `builders`: whether it can
+use AI Builder (`ai_builder`) and the Classic Builder (`classic`), each true,
+false, or null when it could not be read. Read it before choosing. AI Builder
+needs the account's plan to include it **and** the client to have it switched
+on (on some plans Unbounce Customer Support switches it on per client), so two
+clients of one account can differ. `get_account_plan`'s `builders` is the
+plan's half only; do not choose the route from it.
 
 - **AI Builder is the default** for a new page unless `ai_builder` is false.
 - Use the Classic HTML route (`create_page_from_html`, the `mcp-page-authoring`
@@ -26,9 +30,9 @@ each true, false, or null when it could not be read. Read it before choosing.
   Custom page-level JavaScript on an AI Builder page is
   `set_ai_builder_custom_code`, not a reason to switch to Classic. Not when
   `classic` is false: that plan has no Classic Builder.
-- With both false the plan includes neither of these builders (it may still
-  have another, such as Smart Builder), and no page can be created here. Tell
-  the user.
+- With both false the client can use neither of these builders (the plan may
+  still have another, such as Smart Builder), and no page can be created here.
+  Tell the user.
 - Tell the user which route you took and why.
 - An existing page stays on the route it was built with. A Classic page is
   edited with the Classic tools; an AI Builder page with the tools below.
@@ -80,7 +84,7 @@ Then `list_page_variants` with the `page_uuid`: identify each variant by its
 **A new page**
 
 1. `list_accounts_and_clients` — the client's `clientId` is the `context`, and
-   its account's `builders` decides the route (see "Which route").
+   its `builders` decides the route (see "Which route").
 2. `get_ai_builder_catalog` with `context`. It returns the component projection
    (`type`, `name`, `category`, `description`) and the client's `style_guide`.
    Call it again with `component_types` for the full definition (traits,
@@ -561,8 +565,9 @@ remedy names the Classic HTML route, offer it.
 
 - `create-ai-builder-page.ai-builder-flag-off`
 - `create-ai-builder-page.not-author-or-not-entitled` — either the user is not
-  an author on this client or the plan lacks AI Builder; the refusal does not
-  say which. The account's `builders` in `list_accounts_and_clients` tells them
+  an author on this client or the client cannot use AI Builder (the plan lacks
+  it, or it is not switched on for this client); the refusal does not say
+  which. The client's `builders` in `list_accounts_and_clients` tells them
   apart.
 
 **Publishing**
